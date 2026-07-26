@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-base-900 text-slate-200 font-sans antialiased;
+  }
+
+  /* Thin dark scrollbars to match the panel aesthetic. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #353552 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #353552;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .field-label {
+    @apply block text-xs font-medium uppercase tracking-wide text-slate-400 mb-1;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-base-500 bg-base-800 px-3 py-2 text-sm
+      text-slate-100 outline-none transition
+      focus:border-accent focus:ring-1 focus:ring-accent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-base-500
+      bg-base-700 px-3 py-2 text-sm font-medium text-slate-200 transition
+      hover:border-accent/60 hover:bg-base-600 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-accent {
+    @apply border-accent/60 bg-accent/15 text-accent hover:bg-accent/25;
+  }
+
+  .btn-danger {
+    @apply border-red-500/50 text-red-300 hover:bg-red-500/15;
+  }
+
+  .card {
+    @apply rounded-xl border border-base-600 bg-base-800/70 p-4;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-base-500 bg-base-700
+      px-2 py-0.5 text-[11px] text-slate-300;
+  }
+}

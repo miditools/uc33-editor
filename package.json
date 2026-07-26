@@ -1,0 +1,32 @@
+{
+  "name": "uc33-editor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Web MIDI editor for the Evolution UC-33 / UC-33e controller",
+  "scripts": {
+    "dev": "VITE_STORAGE_MODE=local vite",
+    "build": "VITE_STORAGE_MODE=web tsc -b && vite build && cp dist/index.html dist/404.html",
+    "build:local": "VITE_STORAGE_MODE=local tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "idb-keyval": "^6.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.6",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/webmidi": "^2.0.10",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
